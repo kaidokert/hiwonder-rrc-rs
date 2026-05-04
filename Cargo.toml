@@ -1,0 +1,25 @@
+[package]
+name = "jetacker"
+version = "0.1.0"
+edition = "2024"
+autobins = false
+
+[[bin]]
+name = "jetacker-cli"
+path = "src/bin/jetacker_cli.rs"
+required-features = ["cli"]
+
+[features]
+default = []
+cli = ["dep:clap", "dep:serialport"]
+tui = ["cli", "dep:ratatui", "dep:crossterm"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"], optional = true }
+serialport = { version = "4", optional = true }
+ratatui = { version = "0.29", optional = true }
+crossterm = { version = "0.28", optional = true }
+
+[dev-dependencies]
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+serde_json = "1.0"
